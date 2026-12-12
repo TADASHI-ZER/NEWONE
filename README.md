@@ -1,6 +1,8 @@
-# LILOX — Vercel + TikWM API
+# LILOX V4 — Vercel + TikWM API
 
 ## What this build does
+- Includes selectable Blue, Violet, Cyan, Crimson and Amber themes, with animated network background.
+- Shows the access-key placeholder as `XXXX-XXXX-XXXX-XXXX` (the actual private key is configured server-side).
 - Uses the TikWM profile endpoint: `GET https://api.tikwmapi.com/user/info`
 - Sends the username as the `unique_id` query parameter.
 - Sends the TikWM API key in the `x-tikwmapi-key` request header.
@@ -37,3 +39,8 @@ Official docs: https://tikwmapi.com/docs.html
 - Profile data can be unavailable for deleted, private, restricted, or unresolvable accounts.
 - The site only displays public profile information. It does not log in to TikTok, collect passwords/OTPs, ban accounts, reduce reach, or delete posts.
 - The request workflow prepares support information; it does not submit actions to TikTok or guarantee an outcome.
+
+## V4 UI changes
+- Request labels: Fake Link send review, Reach down restricted, Post removed.
+- Theme selector is in the top header and remembers the selection on the same browser.
+- Added ambient background sweep and panel light sweep animations.
