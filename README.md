@@ -44,3 +44,10 @@ Official docs: https://tikwmapi.com/docs.html
 - Request labels: Fake Link send review, Reach down restricted, Post removed.
 - Theme selector is in the top header and remembers the selection on the same browser.
 - Added ambient background sweep and panel light sweep animations.
+
+
+## V5 interface updates
+- Removed the in-site colour/theme selector; the interface stays in its fixed cyber-blue palette.
+- Replaced the lookup description with “Enter a TikTok username to request Banned Information.”
+- Provider branding is not displayed in the website interface; provider configuration remains server-side.
+- Added animated system status, hover lift/glow, button light sweep, panel glint, and profile-avatar reveal effects.
