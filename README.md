@@ -1,0 +1,39 @@
+# LILOX — Vercel + TikWM API
+
+## What this build does
+- Uses the TikWM profile endpoint: `GET https://api.tikwmapi.com/user/info`
+- Sends the username as the `unique_id` query parameter.
+- Sends the TikWM API key in the `x-tikwmapi-key` request header.
+- Displays real profile avatar, username, nickname, verified status, followers, following, likes and video count from the provider response.
+- Validates the LILOX access key in a Vercel serverless function (not in browser JavaScript).
+- Keeps both secrets in Vercel Environment Variables.
+
+## Deploy to Vercel
+1. Upload this project folder to a private GitHub repository, or import it into Vercel.
+2. In Vercel: Project → Settings → Environment Variables, add:
+   - `TIKWM_API_KEY` = a newly generated TikWM API key
+   - `LILOX_ACCESS_KEY` = the exact private LILOX key you want to accept (for example, a key in the requested `TADS-PRIN-XXXX-XXXX` format)
+3. Apply variables to Production (and Preview if needed).
+4. Redeploy after adding/changing environment variables.
+
+Do not paste API keys into `index.html`, GitHub, chat, or browser-side JavaScript.
+The API keys previously shared in chat should be revoked and replaced before deployment.
+
+## API routes
+- `POST /api/unlock` — checks the LILOX access key against `LILOX_ACCESS_KEY`.
+- `GET /api/profile?username=tiktok` — calls TikWM `/user/info?unique_id=tiktok`.
+
+## TikWM API contract used
+- Base URL: `https://api.tikwmapi.com`
+- Profile route: `GET /user/info`
+- Query: `unique_id` (or `user_id`)
+- Auth header: `x-tikwmapi-key`
+- Success response: `code: 0`, with `data.user` and `data.stats`.
+
+Official docs: https://tikwmapi.com/docs.html
+
+## Notes
+- The public profile lookup is subject to TikWM plan quotas and rate limits. HTTP 429 is surfaced as a helpful message.
+- Profile data can be unavailable for deleted, private, restricted, or unresolvable accounts.
+- The site only displays public profile information. It does not log in to TikTok, collect passwords/OTPs, ban accounts, reduce reach, or delete posts.
+- The request workflow prepares support information; it does not submit actions to TikTok or guarantee an outcome.
