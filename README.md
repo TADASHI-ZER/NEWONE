@@ -55,3 +55,18 @@ Official docs: https://tikwmapi.com/docs.html
 
 ## V5.1 loading fix
 The initial LILOX splash screen now has an independent 2.6-second failsafe and a secondary 2.8-second app timer. It fades out quickly so it cannot keep the website blocked while other scripts initialize.
+
+
+## V5.2 access-key fix
+
+1. In Vercel, open Project → Settings → Environment Variables.
+2. Add or replace `LILOX_ACCESS_KEY` with this new key:
+
+   Use the private key supplied separately in the ChatGPT reply.
+
+3. Select Production (and Preview if needed), save, then Redeploy.
+4. Enter the exact key above in the LILOX access screen.
+
+The browser does not contain the secret. The `/api/unlock` function checks it on the server. The key comparison ignores letter case and surrounding spaces. If the environment variable is missing, the website now displays a setup-specific error rather than a generic invalid-key message.
+
+Do not put the TikWM API key in the website HTML or send it to anyone.
