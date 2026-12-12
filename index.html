@@ -16,7 +16,7 @@ main{width:min(740px,calc(100% - 32px));margin:auto;padding:46px 0 75px}.page{di
 .panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.panel h2{font-size:21px;margin:7px 0 0}.symbol{font-size:26px;color:#8dc4ff}
 label{display:block;margin:17px 0 9px;font-size:11px;font-weight:700;letter-spacing:1px;color:#c6d7f2}
 input:not([type=radio]){width:100%;min-width:0;padding:16px 14px;border-radius:9px;border:1px solid #3c5880;background:#0a162a;color:white;font:16px Arial,Helvetica,sans-serif;outline:none;appearance:none;-webkit-appearance:none;transform:none!important;touch-action:manipulation}
-input:focus{border-color:#80b8ff;box-shadow:0 0 0 3px #5798ff22,0 0 22px #5798ff18;outline:none}input::placeholder{color:#7389a9;letter-spacing:.5px;opacity:1}
+input:focus{border-color:#80b8ff;box-shadow:0 0 0 3px #5798ff22;outline:none}input::placeholder{color:#7389a9;letter-spacing:.5px;opacity:1}
 .inputrow{display:flex;align-items:center;gap:10px}.inputrow input{flex:1}.tag{font-size:10px;color:#8dc4ff;letter-spacing:1px}
 .btn{width:100%;border:1px solid #8dbdff;border-radius:9px;padding:16px 18px;margin-top:19px;background:linear-gradient(110deg,#76b5ff,#4389f5);color:#07152c;font-weight:800;font-size:12px;letter-spacing:1.1px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.2s}.btn:active{filter:brightness(.95)}.hint,.note{font-size:11px;line-height:1.7;color:#91a6c7;margin:13px 0 0}.error{font-size:12px;color:#ff9ba8;min-height:16px;margin:8px 0}.heading{margin:0 0 26px}.heading h1{margin:13px 0}.hidden{display:none!important}
 .profile{display:flex;align-items:center;gap:14px}.avatar{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #7eb8ff;box-shadow:0 0 18px #438cff44;background:#203d66}.avatarFallback{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#203d66;color:#9ac9ff;font-weight:800;font-size:22px;border:2px solid #7eb8ff}.profile strong,.profile small{display:block}.profile small{color:var(--muted);font-size:11px;margin-top:5px}.pill{color:#9ac9ff;border:1px solid #42699e;padding:7px 9px;border-radius:20px;font-size:9px;letter-spacing:1px}
@@ -27,83 +27,62 @@ input:focus{border-color:#80b8ff;box-shadow:0 0 0 3px #5798ff22,0 0 22px #5798ff
 footer{border-top:1px solid #ffffff18;padding:20px max(20px,calc((100% - 940px)/2));display:flex;justify-content:space-between;gap:12px;color:#7488a8;font-size:9px;letter-spacing:1px}
 @media(max-width:520px){main{padding-top:35px}.topbar{height:64px}.status{font-size:8px}.methods{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}footer{font-size:8px;line-height:1.5}}
 
-
-
-/* V5 private interface polish */
-.headright{display:flex;align-items:center;gap:10px}
-.system-chip{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #355783;border-radius:999px;background:linear-gradient(120deg,#10213b,#0b172b);color:#b8d5ff;font-size:9px;letter-spacing:1.3px;box-shadow:0 0 22px #367dff18;white-space:nowrap}
-.system-chip i{height:13px;width:1px;background:#42628d}
-.system-pulse{width:7px;height:7px;border-radius:50%;background:#78bdff;box-shadow:0 0 0 0 #78bdff88;animation:statusPulse 1.8s infinite}
-@keyframes statusPulse{70%{box-shadow:0 0 0 8px #78bdff00}100%{box-shadow:0 0 0 0 #78bdff00}}
-.panel{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
-.panel:hover{transform:translateY(-3px);border-color:#6b9bd5;box-shadow:0 28px 75px #0008,0 0 28px #438cff20,inset 0 1px #ffffff12}
-.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s,box-shadow .3s,filter .3s}
-.btn:before{content:"";position:absolute;z-index:-1;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff80,transparent);transition:left .7s}
-.btn:hover:before{left:125%}
-.btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px #367dff55,0 0 0 1px #b6d8ff55}
-.btn:active{transform:scale(.985)}
-.method,.choice{transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
-.method:hover,.choice:hover{transform:translateY(-2px);border-color:#83baff;box-shadow:0 8px 24px #367dff20}
-.stats div{transition:transform .3s,border-color .3s,box-shadow .3s}
-.stats div:hover{transform:translateY(-4px);border-color:#83baff;box-shadow:0 8px 22px #367dff22}
-.avatar{animation:avatarReveal .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes avatarReveal{from{opacity:0;transform:scale(.72) rotate(-12deg);filter:blur(5px)}to{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
-.page.active{animation:pageEnter .55s cubic-bezier(.2,.8,.2,1) both}
-@keyframes pageEnter{from{opacity:0;transform:translateY(18px) scale(.99);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
-.panel:after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,#8fc5ff0b 45%,transparent 70%);transform:translateX(-120%);animation:panelGlint 8s ease-in-out infinite}
-@keyframes panelGlint{0%,65%,100%{transform:translateX(-120%)}82%{transform:translateX(120%)}}
-#net{opacity:.78}
-@media(max-width:520px){.system-chip{font-size:8px;padding:8px 9px;gap:7px}.topbar{padding-left:16px;padding-right:16px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
-
-/* Fast boot splash: brief intro, never a long blocking loader */
-.intro{transition:opacity .38s ease,visibility .38s ease}
-.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.intro p{animation:bootText 1.2s ease-in-out infinite alternate}
-.introLogo{animation:bootLogo .8s ease-out both}
-.bars i{animation:bootBars .9s ease-in-out infinite alternate}
-.bars i:nth-child(2){animation-delay:.15s}
-.bars i:nth-child(3){animation-delay:.3s}
-@keyframes bootBars{from{transform:scaleY(.55);opacity:.55}to{transform:scaleY(1.25);opacity:1}}
-@keyframes bootText{from{opacity:.55}to{opacity:1}}
-@keyframes bootLogo{from{opacity:0;transform:translateY(10px);letter-spacing:15px}to{opacity:1;transform:translateY(0);letter-spacing:9px}}
-
+.headright{display:flex;align-items:center;gap:12px}
+.themeLabel{margin:0;color:var(--muted);font-size:9px;letter-spacing:1px}
+#themeSelect{max-width:118px;background:#0b172b;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 7px;font-size:10px;letter-spacing:.5px;outline:none}
+body:after{content:"";position:fixed;inset:-40% -20%;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,color-mix(in srgb,var(--blue) 7%,transparent) 48%,transparent 60%);animation:ambientSweep 13s ease-in-out infinite}
+@keyframes ambientSweep{0%{transform:translateX(-22%) rotate(0deg);opacity:.25}50%{transform:translateX(22%) rotate(7deg);opacity:.8}100%{transform:translateX(-22%) rotate(0deg);opacity:.25}}
+.panel:after{content:"";position:absolute;left:-20%;top:0;width:40%;height:100%;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--blue) 7%,transparent),transparent);transform:skewX(-18deg);animation:panelSweep 9s ease-in-out infinite}
+@keyframes panelSweep{0%,100%{left:-50%;opacity:0}35%,65%{opacity:.9}70%{left:120%;opacity:0}}
+.btn{background:linear-gradient(110deg,color-mix(in srgb,var(--blue) 78%,white),var(--blue));border-color:color-mix(in srgb,var(--blue) 65%,white)}
+.btn:hover{filter:brightness(1.12);box-shadow:0 0 24px color-mix(in srgb,var(--blue) 35%,transparent);transform:translateY(-1px)}
+.orb{box-shadow:0 0 28px color-mix(in srgb,var(--blue) 22%,transparent),inset 0 0 20px color-mix(in srgb,var(--blue) 12%,transparent)}
+@media(max-width:520px){.headright{gap:7px}.themeLabel{display:none}#themeSelect{max-width:102px;padding:7px 4px;font-size:9px}.status{display:none}}
 </style></head><body>
 <canvas id="net"></canvas><div class="shade"></div>
-<div class="intro" id="intro"><div class="bars"><i></i><i></i><i></i></div><div class="introLogo">LILOX</div><p>ESTABLISHING PRIVATE NETWORK</p></div>
-<script>
-/* Independent splash failsafe: the welcome screen must never block the app. */
-(function () {
-  var splash = document.getElementById('intro');
-  if (!splash) return;
-  window.setTimeout(function () {
-    splash.classList.add('hide');
-  }, 2600);
-})();
-</script>
-
-<header class="topbar"><a class="brand" href="#"><span class="brandicon">L</span>LILOX</a><div class="headright"><div class="system-chip"><span class="system-pulse"></span><span>SYSTEM ONLINE</span><i></i><span>V5.0</span></div></div></header>
+<div class="intro" id="intro"><div class="bars"><i></i><i></i><i></i></div><div class="introLogo">LILOX</div><p>INITIALIZING CYBER NETWORK</p></div>
+<header class="topbar"><a class="brand" href="#"><span class="brandicon">L</span>LILOX</a><div class="headright"><label class="themeLabel" for="themeSelect">THEME</label><select id="themeSelect" aria-label="Choose website colour"><option value="blue">CYBER BLUE</option><option value="violet">VIOLET</option><option value="cyan">ICE CYAN</option><option value="red">CRIMSON</option><option value="amber">AMBER</option></select><div class="status"><span class="dot"></span>SYSTEM READY · V4.0</div></div></header>
 <main>
-<section id="keyPage" class="page active"><div class="hero"><div class="eyebrow"><span class="dot"></span> PRIVATE ACCESS PORTAL</div><h1>ENTER THE<br><span>NETWORK.</span></h1><p>Secure access to public profile lookup and account-support tools.</p></div><div class="panel"><div class="panelhead"><div><div class="step">01 / ACCESS</div><h2>Access key</h2></div><div class="symbol">◈</div></div><label for="accessKey">YOUR ACCESS CODE</label><input id="accessKey" type="text" maxlength="24" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TADS-PRIN-XXXX-XXXX"><div id="keyError" class="error"></div><button id="unlockBtn" class="btn">UNLOCK <span>↗</span></button><p class="hint">Authorized access only. Enter the private access key supplied to you.</p></div></section>
-<section id="finderPage" class="page"><div class="heading"><div class="step">02 / ACCOUNT LOOKUP</div><h1>ACCOUNT <span>LOOKUP</span></h1><p>Enter a TikTok username to request Banned Information.</p></div><div class="panel" id="searchPanel"><label for="username">TIKTOK USERNAME</label><div class="inputrow"><span class="tag">@</span><input id="username" placeholder="enter_username" autocomplete="off"></div><button id="findBtn" class="btn">FIND ACCOUNT <span>⌕</span></button><p id="lookupMessage" class="hint">Enter a public username to retrieve available account information.</p></div><div id="accountCard" class="panel hidden" style="margin-top:18px"><div class="panelhead"><div><div class="step">PUBLIC PROFILE</div><h2>Account details</h2></div><span class="pill">PROFILE FOUND</span></div><div class="profile"><img id="avatar" class="avatar hidden" alt="TikTok profile picture"><div id="avatarFallback" class="avatarFallback">T</div><div><strong id="profileName">@username</strong><small id="displayName">TikTok profile</small></div></div><div class="stats"><div><b id="followers">—</b><small>FOLLOWERS</small></div><div><b id="following">—</b><small>FOLLOWING</small></div><div><b id="likes">—</b><small>LIKES</small></div><div><b id="videos">—</b><small>VIDEOS</small></div></div><p class="note" id="profileNote">Verified public account information.</p><button id="continueBtn" class="btn">CONTINUE <span>→</span></button></div></section>
+<section id="keyPage" class="page active"><div class="hero"><div class="eyebrow"><span class="dot"></span> PRIVATE ACCESS PORTAL</div><h1>ENTER THE<br><span>NETWORK.</span></h1><p>Secure access to public profile lookup and account-support tools.</p></div><div class="panel"><div class="panelhead"><div><div class="step">01 / ACCESS</div><h2>Access key</h2></div><div class="symbol">◈</div></div><label for="accessKey">YOUR ACCESS CODE</label><input id="accessKey" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><div id="keyError" class="error"></div><button id="unlockBtn" class="btn">UNLOCK <span>↗</span></button><p class="hint">Authorized access only. Enter the private access key supplied to you.</p></div></section>
+<section id="finderPage" class="page"><div class="heading"><div class="step">02 / ACCOUNT LOOKUP</div><h1>ACCOUNT <span>LOOKUP</span></h1><p>Enter a TikTok username to request profile information.</p></div><div class="panel" id="searchPanel"><label for="username">TIKTOK USERNAME</label><div class="inputrow"><span class="tag">@</span><input id="username" placeholder="enter_username" autocomplete="off"></div><button id="findBtn" class="btn">FIND ACCOUNT <span>⌕</span></button><p id="lookupMessage" class="hint">Live profile details require a connected, permitted API. This page will show an error rather than invent statistics.</p></div><div id="accountCard" class="panel hidden" style="margin-top:18px"><div class="panelhead"><div><div class="step">PUBLIC PROFILE</div><h2>Account details</h2></div><span class="pill">PROFILE FOUND</span></div><div class="profile"><img id="avatar" class="avatar hidden" alt="TikTok profile picture"><div id="avatarFallback" class="avatarFallback">T</div><div><strong id="profileName">@username</strong><small id="displayName">TikTok profile</small></div></div><div class="stats"><div><b id="followers">—</b><small>FOLLOWERS</small></div><div><b id="following">—</b><small>FOLLOWING</small></div><div><b id="likes">—</b><small>LIKES</small></div><div><b id="videos">—</b><small>VIDEOS</small></div></div><p class="note" id="profileNote">Profile details returned by the connected API.</p><button id="continueBtn" class="btn">CONTINUE <span>→</span></button></div></section>
 <section id="toolsPage" class="page"><div class="heading"><div class="step">03 / REQUEST BUILDER</div><h1>CHOOSE YOUR <span>REQUEST</span></h1><p>Select a support workflow. No passwords or verification codes are collected.</p></div><div class="panel"><div class="panelhead"><div><div class="step">LOGIN METHOD</div><h2>Account platform</h2></div></div><div class="methods"><button class="method" data-method="Phone number"><span class="mi">☎</span>Phone number</button><button class="method" data-method="Facebook"><span class="mi">f</span>Facebook</button><button class="method" data-method="Apple"><span class="mi">●</span>Apple</button><button class="method" data-method="Google"><span class="mi">G</span>Google</button><button class="method" data-method="Email"><span class="mi">✉</span>Email</button></div><p class="hint">Select a platform only. Never enter your password or OTP here.</p><label for="userId">TIKTOK USER ID</label><input id="userId" placeholder="Enter TikTok user ID"><div class="divider"></div><div class="step">REQUEST TYPE</div><h2 style="margin:7px 0 16px">Choose one</h2><div class="choices"><label class="choice"><input type="radio" name="request" value="Fake Link send review"><span class="choiceicon">⌁</span><span><b>Fake Link send review</b><small>Prepare a review request about a suspicious or impersonating link</small></span></label><label class="choice"><input type="radio" name="request" value="Reach down restricted"><span class="choiceicon">⌁</span><span><b>Reach down restricted</b><small>Review public visibility signals and support guidance</small></span></label><label class="choice"><input type="radio" name="request" value="Post removed"><span class="choiceicon">⌁</span><span><b>Post removed</b><small>Prepare an appeal request for a removed post</small></span></label></div><div id="formError" class="error"></div><button id="submitBtn" class="btn">PREPARE REQUEST <span>↗</span></button></div></section>
 <section id="processingPage" class="page"><div class="panel center"><div class="orb"><div class="core">L</div></div><div class="step">SECURE WORKFLOW</div><h1>PREPARING<br><span>REQUEST.</span></h1><p>Organizing the information you entered…</p><div class="progress"><i id="processBar"></i></div><div class="percent"><b id="percent">0%</b><span>PLEASE WAIT</span></div><div class="log" id="processLog">› Initializing local workflow</div></div></section>
 <section id="resultPage" class="page"><div class="panel center"><div class="success">✓</div><div class="step">WORKFLOW COMPLETE</div><h1>REQUEST<br><span>PREPARED.</span></h1><p>Your information has been organized. No TikTok account action has been performed or guaranteed.</p><div id="summary" class="summary"></div><p class="note">Submit your request through TikTok's official in-app support or appeal process.</p><a class="btn secondary" href="https://support.tiktok.com/" target="_blank" rel="noopener">OPEN TIKTOK SUPPORT ↗</a><button id="restartBtn" class="textbtn">START AGAIN</button></div></section>
 </main><footer><span>© 2026 LILOX</span><span>CYBER SUPPORT PORTAL</span></footer>
 <script>
 
+// User-selectable colour themes. Theme choice is saved on this device.
+const themes={
+ blue:{blue:'#5798ff',ice:'#8dc4ff',glow:'#367dff',line:'#2c4266'},
+ violet:{blue:'#9b8cff',ice:'#c2b8ff',glow:'#745cff',line:'#514477'},
+ cyan:{blue:'#45c8dc',ice:'#9af1f4',glow:'#21a6bd',line:'#28616d'},
+ red:{blue:'#f06b83',ice:'#ffabb8',glow:'#d83f62',line:'#71394c'},
+ amber:{blue:'#e9ad4f',ice:'#ffd58a',glow:'#bd7b20',line:'#72542f'}
+};
+let activeAccent='#83baff';
+function setTheme(name){
+ const t=themes[name]||themes.blue,root=document.documentElement;
+ root.style.setProperty('--blue',t.blue);root.style.setProperty('--ice',t.ice);
+ root.style.setProperty('--glow',t.glow);root.style.setProperty('--line',t.line);
+ activeAccent=t.ice;
+ document.querySelector('meta[name="theme-color"]').setAttribute('content','#080f20');
+ try{localStorage.setItem('lilox-theme',name)}catch(e){}
+}
+const themeSelect=document.getElementById('themeSelect');
+let savedTheme='blue';try{savedTheme=localStorage.getItem('lilox-theme')||'blue'}catch(e){}
+themeSelect.value=savedTheme;setTheme(savedTheme);
+themeSelect.addEventListener('change',()=>setTheme(themeSelect.value));
+
 // Animated network background
 (()=>{const c=document.getElementById('net'),ctx=c.getContext('2d');let w,h,pts=[];function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';pts=Array.from({length:Math.min(75,Math.floor(innerWidth/9))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.34*devicePixelRatio,vy:(Math.random()-.5)*.34*devicePixelRatio,r:Math.random()*1.6+0.5}));}function draw(){ctx.clearRect(0,0,w,h);for(let p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle=activeAccent;ctx.fill();}for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){let a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<135*devicePixelRatio){ctx.strokeStyle=activeAccent.replace('#','').match(/.{2}/g).map(v=>parseInt(v,16));ctx.strokeStyle=`rgba(${parseInt(activeAccent.slice(1,3),16)},${parseInt(activeAccent.slice(3,5),16)},${parseInt(activeAccent.slice(5,7),16)},${(1-d/(135*devicePixelRatio))*.22})`;ctx.lineWidth=devicePixelRatio;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}requestAnimationFrame(draw);}addEventListener('resize',resize);resize();draw();})();
 const $=id=>document.getElementById(id),pages=['keyPage','finderPage','toolsPage','processingPage','resultPage'];
 function show(id){pages.forEach(p=>$(p).classList.toggle('active',p===id));scrollTo({top:0,behavior:'smooth'});}
-setTimeout(()=>$('intro').classList.add('hide'),2800);
+setTimeout(()=>$('intro').classList.add('hide'),5000);
 // Access key is validated server-side. Configure LILOX_ACCESS_KEY in Vercel.
 $('accessKey').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');});
 $('unlockBtn').onclick=async()=>{
-  const key=$('accessKey').value.trim().toUpperCase();
+  const key=$('accessKey').value.trim();
   $('keyError').textContent='';
-  if(!key){$('keyError').textContent='Enter your private access key.';return;}
   $('unlockBtn').disabled=true;
   try{
     const res=await fetch('/api/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
@@ -120,7 +99,7 @@ $('accountCard').classList.add('hidden');$('findBtn').disabled=true;$('lookupMes
 try{
  // Configure your own backend endpoint at /api/profile?username=... . Never put provider API keys in this file.
  const res=await fetch('/api/profile?username='+encodeURIComponent(u),{headers:{'Accept':'application/json'}});
- if(!res.ok)throw new Error('Account lookup unavailable ('+res.status+').');
+ if(!res.ok)throw new Error('Profile service unavailable ('+res.status+').');
  const d=await res.json();
  if(!d || d.error) throw new Error(d?.error||'Profile not found or API did not return data.');
  const p=d.user || d.data?.user;
@@ -135,9 +114,9 @@ try{
  $('videos').textContent=fmt(s.videoCount);
  const pic=p.avatarLarger||p.avatarMedium||p.avatarThumb;
  if(pic){$('avatar').src=pic;$('avatar').classList.remove('hidden');$('avatarFallback').classList.add('hidden');}else{$('avatar').classList.add('hidden');$('avatarFallback').classList.remove('hidden');}
- $('profileNote').textContent=(p.signature||'Public account information retrieved successfully.') + (p.verified ? '  ✓ Verified account.' : '');
+ $('profileNote').textContent=(p.signature||'Public profile data returned by TikWM API.') + (p.verified ? '  ✓ Verified account.' : '');
  $('accountCard').classList.remove('hidden');$('searchPanel').classList.add('hidden');$('accountCard').scrollIntoView({behavior:'smooth',block:'start'});
- }catch(err){$('lookupMessage').textContent=err.message+' Please check the username and try again later.';$('searchPanel').classList.remove('hidden');}
+ }catch(err){$('lookupMessage').textContent=err.message+' Check the username, API quota, and Vercel environment variable.';$('searchPanel').classList.remove('hidden');}
  finally{$('findBtn').disabled=false;}
 };
 $('continueBtn').onclick=()=>show('toolsPage');
