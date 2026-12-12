@@ -56,9 +56,33 @@ footer{border-top:1px solid #ffffff18;padding:20px max(20px,calc((100% - 940px)/
 @media(max-width:520px){.system-chip{font-size:8px;padding:8px 9px;gap:7px}.topbar{padding-left:16px;padding-right:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Fast boot splash: brief intro, never a long blocking loader */
+.intro{transition:opacity .38s ease,visibility .38s ease}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro p{animation:bootText 1.2s ease-in-out infinite alternate}
+.introLogo{animation:bootLogo .8s ease-out both}
+.bars i{animation:bootBars .9s ease-in-out infinite alternate}
+.bars i:nth-child(2){animation-delay:.15s}
+.bars i:nth-child(3){animation-delay:.3s}
+@keyframes bootBars{from{transform:scaleY(.55);opacity:.55}to{transform:scaleY(1.25);opacity:1}}
+@keyframes bootText{from{opacity:.55}to{opacity:1}}
+@keyframes bootLogo{from{opacity:0;transform:translateY(10px);letter-spacing:15px}to{opacity:1;transform:translateY(0);letter-spacing:9px}}
+
 </style></head><body>
 <canvas id="net"></canvas><div class="shade"></div>
 <div class="intro" id="intro"><div class="bars"><i></i><i></i><i></i></div><div class="introLogo">LILOX</div><p>ESTABLISHING PRIVATE NETWORK</p></div>
+<script>
+/* Independent splash failsafe: the welcome screen must never block the app. */
+(function () {
+  var splash = document.getElementById('intro');
+  if (!splash) return;
+  window.setTimeout(function () {
+    splash.classList.add('hide');
+  }, 2600);
+})();
+</script>
+
 <header class="topbar"><a class="brand" href="#"><span class="brandicon">L</span>LILOX</a><div class="headright"><div class="system-chip"><span class="system-pulse"></span><span>SYSTEM ONLINE</span><i></i><span>V5.0</span></div></div></header>
 <main>
 <section id="keyPage" class="page active"><div class="hero"><div class="eyebrow"><span class="dot"></span> PRIVATE ACCESS PORTAL</div><h1>ENTER THE<br><span>NETWORK.</span></h1><p>Secure access to public profile lookup and account-support tools.</p></div><div class="panel"><div class="panelhead"><div><div class="step">01 / ACCESS</div><h2>Access key</h2></div><div class="symbol">◈</div></div><label for="accessKey">YOUR ACCESS CODE</label><input id="accessKey" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><div id="keyError" class="error"></div><button id="unlockBtn" class="btn">UNLOCK <span>↗</span></button><p class="hint">Authorized access only. Enter the private access key supplied to you.</p></div></section>
@@ -73,7 +97,7 @@ footer{border-top:1px solid #ffffff18;padding:20px max(20px,calc((100% - 940px)/
 (()=>{const c=document.getElementById('net'),ctx=c.getContext('2d');let w,h,pts=[];function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';pts=Array.from({length:Math.min(75,Math.floor(innerWidth/9))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.34*devicePixelRatio,vy:(Math.random()-.5)*.34*devicePixelRatio,r:Math.random()*1.6+0.5}));}function draw(){ctx.clearRect(0,0,w,h);for(let p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle=activeAccent;ctx.fill();}for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){let a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<135*devicePixelRatio){ctx.strokeStyle=activeAccent.replace('#','').match(/.{2}/g).map(v=>parseInt(v,16));ctx.strokeStyle=`rgba(${parseInt(activeAccent.slice(1,3),16)},${parseInt(activeAccent.slice(3,5),16)},${parseInt(activeAccent.slice(5,7),16)},${(1-d/(135*devicePixelRatio))*.22})`;ctx.lineWidth=devicePixelRatio;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}requestAnimationFrame(draw);}addEventListener('resize',resize);resize();draw();})();
 const $=id=>document.getElementById(id),pages=['keyPage','finderPage','toolsPage','processingPage','resultPage'];
 function show(id){pages.forEach(p=>$(p).classList.toggle('active',p===id));scrollTo({top:0,behavior:'smooth'});}
-setTimeout(()=>$('intro').classList.add('hide'),3200);
+setTimeout(()=>$('intro').classList.add('hide'),2800);
 // Access key is validated server-side. Configure LILOX_ACCESS_KEY in Vercel.
 $('accessKey').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');});
 $('unlockBtn').onclick=async()=>{

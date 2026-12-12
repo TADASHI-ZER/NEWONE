@@ -51,3 +51,7 @@ Official docs: https://tikwmapi.com/docs.html
 - Replaced the lookup description with “Enter a TikTok username to request Banned Information.”
 - Provider branding is not displayed in the website interface; provider configuration remains server-side.
 - Added animated system status, hover lift/glow, button light sweep, panel glint, and profile-avatar reveal effects.
+
+
+## V5.1 loading fix
+The initial LILOX splash screen now has an independent 2.6-second failsafe and a secondary 2.8-second app timer. It fades out quickly so it cannot keep the website blocked while other scripts initialize.
